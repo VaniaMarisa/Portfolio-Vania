@@ -1,0 +1,682 @@
+/* ==========================================================
+   portfolio.css — tab kategori, kartu bergaris glow, modal Details
+   ========================================================== */
+.tabs { display: flex; justify-content: center; margin-bottom: clamp(28px, 5vw, 52px); }
+.tabs__list {
+  display: inline-flex; gap: 8px; padding: 8px; border-radius: 18px; max-width: 100%;
+  border: 1px solid rgba(255, 255, 255, .12); background: rgba(6, 10, 28, .65);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 26px;
+  border: 0; border-radius: 12px; background: transparent; color: #cdd5ef; font-weight: 700; font-size: 1.05rem; white-space: nowrap;
+  transition: color .2s, background .25s, box-shadow .25s, transform .2s var(--ease);
+}
+.tab .icon { width: 1.3em; height: 1.3em; }
+.tab:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+.tab:active { transform: scale(.97); }
+.tab[aria-selected="true"] {
+  color: #fff; background: var(--btn-grad);
+  box-shadow: 0 10px 26px -12px rgba(47, 109, 246, .95), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+@media (max-width: 720px) {
+  .tabs__list { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .tab { padding: 0 12px; font-size: .95rem; min-height: 46px; }
+}
+
+/* ---------- Panel & grid ---------- */
+.tabpanel[hidden] { display: none; }
+.pgrid { display: grid; gap: 28px; grid-template-columns: 1fr; }
+@media (min-width: 680px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1020px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.tabpanel.is-anim .pcard, .tabpanel.is-anim .tile, .tabpanel.is-anim .empty { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+
+/* ---------- Kartu ---------- */
+.pcard {
+  position: relative; display: flex; flex-direction: column; gap: 14px; padding: 18px 18px 22px; border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(14, 22, 58, .78), rgba(5, 9, 28, .82));
+  box-shadow: 0 26px 50px -34px rgba(0, 0, 0, .9);
+  transition: transform .35s var(--ease), box-shadow .35s;
+}
+.pcard::before { /* garis tepi bercahaya */
+  content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .7), rgba(96, 165, 250, .18) 28%, rgba(255, 255, 255, .07) 60%, rgba(251, 146, 60, .65));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.pcard:hover { transform: translateY(-6px); box-shadow: 0 32px 60px -30px rgba(47, 109, 246, .7); }
+
+.pcard__media {
+  position: relative; aspect-ratio: 16 / 9.4; border-radius: 14px; overflow: hidden;
+  background: #050a1c; border: 1px solid rgba(255, 255, 255, .08);
+}
+.pcard__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.pcard:hover .pcard__media img { transform: scale(1.04); }
+
+.pcard__title { margin-top: 6px; font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
+.pcard__desc { color: var(--muted); font-size: 1.02rem; }
+.pcard__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { padding: 3px 10px; border-radius: 999px; font-family: var(--mono); font-size: .75rem; color: var(--violet-2); border: 1px solid rgba(96, 165, 250, .35); background: rgba(47, 109, 246, .12); }
+
+.pcard__btn {
+  align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px;
+  border-radius: 12px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(4, 8, 24, .9); color: #fff; font-weight: 700; font-size: 1.02rem;
+  transition: border-color .2s, background .2s, transform .25s var(--ease);
+}
+.pcard__btn .icon { transition: transform .25s var(--ease); }
+.pcard__btn:hover { border-color: rgba(96, 165, 250, .7); background: rgba(47, 109, 246, .2); }
+.pcard__btn:hover .icon { transform: translateX(4px); }
+.pcard__spacer { flex: 1; }
+
+/* ---------- Placeholder (gambar / data belum ada) ---------- */
+.ph {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 14px;
+  border: 2px dashed rgba(255, 255, 255, .18); border-radius: inherit;
+  background:
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 26px 26px,
+    rgba(47, 109, 246, .08);
+}
+.ph__badge { padding: 3px 10px; border-radius: 6px; font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .12em; color: #1a1203; background: #fbbf24; }
+.ph__text { color: var(--muted); font-size: .9rem; }
+.ph code { font-family: var(--mono); font-size: .75rem; color: var(--violet-2); overflow-wrap: anywhere; }
+
+.empty {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 56px 24px;
+  border: 2px dashed rgba(255, 255, 255, .18); border-radius: var(--radius); background: rgba(6, 10, 28, .55);
+}
+.empty__title { font-size: 1.2rem; font-weight: 700; }
+.empty__text { max-width: 52ch; color: var(--muted); }
+.empty code { font-family: var(--mono); font-size: .85rem; color: var(--violet-2); }
+
+/* ---------- Tech stack (ubin) ---------- */
+.tiles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.tile {
+  display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 14px; text-align: center; border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, .12); background: rgba(8, 14, 40, .7); font-weight: 700;
+  transition: transform .3s var(--ease), border-color .3s;
+}
+.tile:hover { transform: translateY(-4px); border-color: rgba(96, 165, 250, .6); }
+.tile img { width: 44px; height: 44px; object-fit: contain; }
+
+.portfolio__more { margin-top: 48px; display: flex; justify-content: center; }
+
+/* ---------- Modal Details ---------- */
+.modal {
+  width: 100%; max-width: min(780px, calc(100vw - 28px)); max-height: calc(100vh - 28px); padding: 0; border: 0; background: transparent; color: var(--text); overflow: visible;
+}
+.modal::backdrop { background: rgba(2, 4, 14, .8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.modal[open] { animation: rise .35s var(--ease); }
+.modal__box {
+  position: relative; display: flex; flex-direction: column; gap: 14px; padding: 20px; max-height: calc(100vh - 28px); overflow: auto;
+  border-radius: 22px; border: 1px solid rgba(255, 255, 255, .16); background: linear-gradient(180deg, #0c1438, #060a22);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .95), 0 0 80px -30px rgba(47, 109, 246, .6);
+}
+.modal__close {
+  position: absolute; top: 14px; right: 14px; z-index: 3; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .2); background: rgba(4, 8, 24, .85); color: #fff;
+}
+.modal__close:hover { border-color: rgba(96, 165, 250, .7); background: rgba(47, 109, 246, .3); }
+.modal__title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.03em; padding-right: 44px; }
+.modal__desc { color: var(--muted); }
+.modal__note { color: var(--faint); font-size: .9rem; }
+.modal__links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 380px) {
+  .tabs__list { gap: 6px; padding: 6px; }
+  .tab { flex-direction: column; gap: 4px; min-height: 58px; padding: 6px 4px; font-size: .82rem; line-height: 1.15; }
+  .tab .icon { width: 1.2em; height: 1.2em; }
+}
+
+/* ==========================================================
+   PHOTO SLIDER — kartu portofolio dan modal Details
+   ========================================================== */
+
+.pcard__media {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pcard__media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tombol navigasi foto */
+.photo-slider__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 50%;
+  background: rgba(45, 28, 37, .62);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity .2s ease, background .2s ease, transform .2s ease;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.photo-slider__arrow--prev {
+  left: 12px;
+}
+
+.photo-slider__arrow--next {
+  right: 12px;
+}
+
+.pcard__media.has-slider:hover .photo-slider__arrow,
+.pcard__media.has-slider:focus-within .photo-slider__arrow {
+  opacity: 1;
+}
+
+.photo-slider__arrow:hover {
+  background: var(--violet);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.photo-slider__arrow:focus-visible,
+.photo-slider__dot:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+/* Nomor foto */
+.photo-slider__counter {
+  position: absolute;
+  right: 12px;
+  bottom: 38px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(45, 28, 37, .65);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+/* Indikator titik */
+.photo-slider__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: calc(100% - 90px);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(45, 28, 37, .48);
+  transform: translateX(-50%);
+}
+
+.photo-slider__dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .55);
+  cursor: pointer;
+  transition: width .2s ease, background .2s ease;
+}
+
+.photo-slider__dot.is-active {
+  width: 19px;
+  flex-basis: 19px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+/* Slider pada modal */
+.modal__media {
+  width: 100%;
+  aspect-ratio: 16 / 9.4;
+  flex: 0 0 auto;
+  background: var(--surface-2, #f8eff1);
+}
+
+.modal__media > img {
+  object-fit: contain;
+}
+
+.modal__media .photo-slider__arrow {
+  width: 42px;
+  height: 42px;
+  font-size: 30px;
+  opacity: 1;
+}
+
+.modal__media .photo-slider__counter {
+  bottom: 42px;
+}
+
+@media (max-width: 720px) {
+  .photo-slider__arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 24px;
+    opacity: 1;
+  }
+
+  .photo-slider__arrow--prev {
+    left: 8px;
+  }
+
+  .photo-slider__arrow--next {
+    right: 8px;
+  }
+
+  .photo-slider__dots {
+    bottom: 9px;
+    gap: 6px;
+  }
+
+  .photo-slider__dot {
+    width: 6px;
+    height: 6px;
+    flex-basis: 6px;
+  }
+
+  .photo-slider__dot.is-active {
+    width: 16px;
+    flex-basis: 16px;
+  }
+
+  .photo-slider__counter {
+    bottom: 32px;
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-slider__arrow,
+  .photo-slider__dot {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================
+   FULLSCREEN IMAGE — FINAL FIX
+   ========================================================== */
+
+.pd__stage:fullscreen,
+.pd__stage:-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+
+  aspect-ratio: auto !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 24px !important;
+  margin: 0 !important;
+
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+
+  background: #ffffff !important;
+  border-radius: 0 !important;
+}
+
+/* Foto utama */
+.pd__stage:fullscreen .pd__img,
+.pd__stage:-webkit-full-screen .pd__img {
+  position: relative !important;
+
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: 100% !important;
+  max-height: 100% !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  transform: none !important;
+  margin: auto !important;
+}
+
+/* Kontrol fullscreen */
+.pd__stage:fullscreen .pd__full,
+.pd__stage:fullscreen .pd__arrow,
+.pd__stage:fullscreen .pd__counter,
+.pd__stage:-webkit-full-screen .pd__full,
+.pd__stage:-webkit-full-screen .pd__arrow,
+.pd__stage:-webkit-full-screen .pd__counter {
+  z-index: 20 !important;
+}
+
+/* Layar kecil */
+@media (max-width: 600px) {
+  .pd__stage:fullscreen,
+  .pd__stage:-webkit-full-screen {
+    padding: 12px !important;
+  }
+}
+
+/* ==========================================================
+   cv-qr.css — Digital CV QR Code
+   ========================================================== */
+
+.cv-qr-section {
+  display: flex;
+  justify-content: center;
+  margin-top: 42px;
+  padding-bottom: 12px;
+}
+
+.cv-qr-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  max-width: 570px;
+  padding: 25px;
+  background: linear-gradient(135deg, #fffaf9, #f8edef);
+  border: 1px solid #ead6db;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(130, 79, 91, 0.07);
+}
+
+.cv-qr-card__image {
+  flex: 0 0 145px;
+  width: 145px;
+  height: 145px;
+  padding: 9px;
+  background: #ffffff;
+  border: 1px solid #eee1e4;
+  border-radius: 15px;
+}
+
+.cv-qr-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cv-qr-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-qr-card__eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #a76c7b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.cv-qr-card__content h3 {
+  margin: 0 0 10px;
+  color: #754e59;
+  font-family: var(--font-display, inherit);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.cv-qr-card__content p {
+  margin: 0 0 17px;
+  color: #806e73;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.cv-qr-card__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  color: #ffffff;
+  background: #a96f7e;
+  border: 1px solid #a96f7e;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.cv-qr-card__button:hover {
+  color: #ffffff;
+  background: #895665;
+  border-color: #895665;
+  transform: translateY(-2px);
+}
+
+.cv-qr-card__button .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Responsive mobile */
+@media (max-width: 520px) {
+  .cv-qr-section {
+    margin-top: 28px;
+  }
+
+  .cv-qr-card {
+    gap: 15px;
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .cv-qr-card__image {
+    flex: 0 0 105px;
+    width: 105px;
+    height: 105px;
+    padding: 6px;
+  }
+
+  .cv-qr-card__eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .cv-qr-card__content h3 {
+    font-size: 17px;
+  }
+
+  .cv-qr-card__content p {
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .cv-qr-card__button {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 350px) {
+  .cv-qr-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cv-qr-card__image {
+    align-self: center;
+  }
+}
+
+/* ==========================================================
+   cv-qr.css — Digital CV QR Code
+   ========================================================== */
+
+.cv-qr-section {
+  display: flex;
+  justify-content: center;
+  margin-top: 42px;
+  padding-bottom: 12px;
+}
+
+.cv-qr-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  max-width: 570px;
+  padding: 25px;
+  background: linear-gradient(135deg, #fffaf9, #f8edef);
+  border: 1px solid #ead6db;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(130, 79, 91, 0.07);
+}
+
+.cv-qr-card__image {
+  flex: 0 0 145px;
+  width: 145px;
+  height: 145px;
+  padding: 9px;
+  background: #ffffff;
+  border: 1px solid #eee1e4;
+  border-radius: 15px;
+}
+
+.cv-qr-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cv-qr-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-qr-card__eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #a76c7b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.cv-qr-card__content h3 {
+  margin: 0 0 10px;
+  color: #754e59;
+  font-family: var(--font-display, inherit);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.cv-qr-card__content p {
+  margin: 0 0 17px;
+  color: #806e73;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.cv-qr-card__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  color: #ffffff;
+  background: #a96f7e;
+  border: 1px solid #a96f7e;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.cv-qr-card__button:hover {
+  color: #ffffff;
+  background: #895665;
+  border-color: #895665;
+  transform: translateY(-2px);
+}
+
+.cv-qr-card__button .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Responsive mobile */
+@media (max-width: 520px) {
+  .cv-qr-section {
+    margin-top: 28px;
+  }
+
+  .cv-qr-card {
+    gap: 15px;
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .cv-qr-card__image {
+    flex: 0 0 105px;
+    width: 105px;
+    height: 105px;
+    padding: 6px;
+  }
+
+  .cv-qr-card__eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .cv-qr-card__content h3 {
+    font-size: 17px;
+  }
+
+  .cv-qr-card__content p {
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .cv-qr-card__button {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 350px) {
+  .cv-qr-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cv-qr-card__image {
+    align-self: center;
+  }
+}

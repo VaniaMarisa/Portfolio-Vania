@@ -1,0 +1,62 @@
+/* ==========================================================
+   journey.css — Education, Experience, dan kartu statistik
+   ========================================================== */
+.journey { padding-top: clamp(16px, 4vw, 48px); }
+.journey__inner { width: min(var(--container), 100% - 40px); margin-inline: auto; display: grid; gap: clamp(36px, 6vw, 64px); }
+
+.journey__cols { display: grid; gap: clamp(32px, 4vw, 48px); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 860px) { .journey__cols { grid-template-columns: 1fr 1fr; } }
+.journey__col[hidden] { display: none; }
+.journey__title { margin-bottom: 20px; font-size: clamp(1.7rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.03em; color: #fff; }
+
+.jlist { display: grid; gap: 16px; }
+.jcard {
+  display: flex; align-items: center; gap: 20px; padding: 20px; border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, .09);
+  background: linear-gradient(180deg, rgba(14, 22, 54, .72), rgba(7, 11, 32, .78));
+  transition: transform .3s var(--ease), border-color .3s;
+}
+.jcard:hover { transform: translateY(-3px); border-color: rgba(96, 165, 250, .4); }
+.jcard__logo {
+  width: 72px; height: 72px; flex: none; display: grid; place-items: center; border-radius: 14px; overflow: hidden;
+}
+.jcard__logo img { width: 100%; height: 100%; object-fit: contain; }
+.jcard__logo.is-missing {
+  border: 2px dashed rgba(255, 255, 255, .22); background: rgba(47, 109, 246, .1);
+  color: var(--violet-2); font-weight: 800; font-size: 1.2rem; letter-spacing: .04em;
+}
+.jcard__body { min-width: 0; }
+.jcard__title { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 750; letter-spacing: -.02em; line-height: 1.25; overflow-wrap: anywhere; }
+.jcard__sub { margin-top: 2px; color: var(--muted); }
+.jcard__period { margin-top: 4px; color: #4f8ff7; font-weight: 700; }
+
+/* ---------- Kartu statistik ---------- */
+.jstats { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .jstats { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+
+.jstat {
+  position: relative; padding: 24px 26px 26px; border-radius: 22px;
+  background: linear-gradient(180deg, rgba(12, 19, 48, .8), rgba(5, 9, 28, .85));
+  transition: transform .35s var(--ease), box-shadow .35s;
+}
+.jstat::before {
+  content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(96, 165, 250, .15) 22%, rgba(96, 165, 250, .12) 78%, rgba(255, 255, 255, .6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.jstat:hover { transform: translateY(-5px); box-shadow: 0 28px 50px -30px rgba(47, 109, 246, .8); }
+.jstat__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.jstat__icon {
+  width: 60px; height: 60px; display: grid; place-items: center; border-radius: 14px;
+  background: rgba(30, 44, 92, .55); border: 1px solid rgba(255, 255, 255, .08); color: #8fb4ff;
+}
+.jstat__icon .icon { width: 26px; height: 26px; }
+.jstat__num { font-size: clamp(2.8rem, 5vw, 3.8rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.jstat__label { margin-top: 22px; font-weight: 800; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; }
+.jstat__cap { margin-top: 4px; color: var(--muted); }
+
+@media (max-width: 480px) {
+  .jcard { gap: 14px; padding: 16px; }
+  .jcard__logo { width: 56px; height: 56px; }
+}

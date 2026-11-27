@@ -1,0 +1,285 @@
+/* ==========================================================
+   contact.css — kartu form "Hubungi" + kartu "Find Me"
+   ========================================================== */
+.contact__grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .contact__grid {
+    grid-template-columns: .86fr 1.14fr;
+    gap: 28px;
+    align-items: start;
+  }
+}
+
+.panel {
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: 22px;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: linear-gradient(180deg, rgba(12, 19, 48, .72), rgba(6, 10, 30, .78));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.panel__title {
+  font-size: clamp(1.8rem, 3.2vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: #2f6df6;
+}
+
+.panel__lead {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.panel__head h3 {
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+
+.iconbox {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .04);
+  color: #cdd5ef;
+}
+
+/* ---------- Form ---------- */
+.cform {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.field__box {
+  position: relative;
+}
+
+.field__box .icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--faint);
+  pointer-events: none;
+}
+
+.field--area .field__box .icon {
+  top: 19px;
+  transform: none;
+}
+
+.input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px 0 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(10, 16, 42, .85);
+  color: var(--text);
+  font: inherit;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+textarea.input {
+  min-height: 150px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input::placeholder {
+  color: var(--faint);
+}
+
+.input:hover {
+  border-color: rgba(255, 255, 255, .24);
+}
+
+.input:focus {
+  outline: none;
+  border-color: #4f8ff7;
+  box-shadow: 0 0 0 3px rgba(79, 143, 247, .3);
+}
+
+.input[aria-invalid="true"] {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, .16);
+}
+
+.field__error {
+  margin-top: 6px;
+  color: #fca5a5;
+  font-size: .88rem;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: .75;
+  cursor: progress;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .4);
+  border-top-color: #fff;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cform__status {
+  min-height: 1.4em;
+  font-size: .95rem;
+}
+
+.cform__status.is-ok {
+  color: #86efac;
+}
+
+.cform__status.is-err {
+  color: #fca5a5;
+}
+
+.form-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(251, 191, 36, .6);
+  background: rgba(251, 191, 36, .07);
+  color: #fde68a;
+  font-size: .88rem;
+}
+
+.form-notice[hidden] {
+  display: none;
+}
+
+.form-notice .ph__badge {
+  position: static;
+}
+
+/* ---------- Find Me ---------- */
+.contact__cards {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.contact-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .03);
+  transition: transform .3s var(--ease), border-color .3s, box-shadow .3s, background .3s;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(96, 165, 250, .6);
+  background: rgba(47, 109, 246, .1);
+  box-shadow: 0 20px 40px -26px rgba(47, 109, 246, .9);
+}
+
+.contact-card__icon {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: var(--btn-grad);
+}
+
+.contact-card__icon .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.contact-card__text {
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-card__label {
+  display: block;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -.02em;
+}
+
+.contact-card__handle {
+  display: block;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-card__go {
+  color: var(--faint);
+  transition: color .2s, transform .3s var(--ease);
+}
+
+.contact-card:hover .contact-card__go {
+  color: var(--cyan);
+  transform: translate(3px, -3px);
+}

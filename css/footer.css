@@ -1,0 +1,142 @@
+/* ==========================================================
+   FOOTER — SOFT FEMININE / DUSTY ROSE & WARM IVORY
+   ========================================================== */
+
+.site-footer {
+  position: relative;
+  padding-top: 64px;
+
+  /* Warm ivory to soft blush */
+  background: linear-gradient(180deg,
+      #FDF9F7 0%,
+      #FAF2F2 48%,
+      #F5E9EC 100%);
+
+  border-top: 1px solid rgba(169, 111, 131, .22);
+  color: #382C32;
+}
+
+/* Footer layout */
+.site-footer__inner {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 820px) {
+  .site-footer__inner {
+    grid-template-columns: 1.4fr .8fr .8fr;
+  }
+}
+
+/* Brand */
+.site-footer .logo {
+  color: #49353E;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -.035em;
+}
+
+.site-footer .logo__dot {
+  color: #A96F83;
+}
+
+/* Description */
+.site-footer__desc {
+  margin-top: 14px;
+  max-width: 42ch;
+  color: #77656D;
+  line-height: 1.8;
+}
+
+/* Navigation and social links */
+.site-footer__nav ul,
+.site-footer__social {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-footer__nav a,
+.site-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #77656D;
+  text-decoration: none;
+
+  transition:
+    color .2s ease,
+    transform .25s ease;
+}
+
+.site-footer__nav a:hover,
+.site-footer__social a:hover {
+  color: #A96F83;
+  transform: translateX(4px);
+}
+
+/* Bottom section */
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-top: 48px;
+  padding: 24px 0 32px;
+
+  border-top: 1px solid rgba(169, 111, 131, .18);
+
+  color: #77656D;
+  font-size: .92rem;
+}
+
+/* Back to top */
+.site-footer .btn--ghost {
+  background: rgba(255, 255, 255, .85);
+  color: #49353E;
+  border: 1px solid rgba(169, 111, 131, .25);
+  box-shadow: 0 5px 16px rgba(115, 69, 87, .06);
+
+  transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease,
+    transform .2s ease;
+}
+
+.site-footer .btn--ghost:hover {
+  background: #F7E9ED;
+  color: #A96F83;
+  border-color: #D9A6B3;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .site-footer {
+    padding-top: 48px;
+  }
+
+  .site-footer__inner {
+    gap: 30px;
+  }
+
+  .site-footer__bottom {
+    margin-top: 36px;
+    padding: 20px 0 28px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .site-footer__nav a,
+  .site-footer__social a,
+  .site-footer .btn--ghost {
+    transition: none;
+  }
+}

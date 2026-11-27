@@ -1,0 +1,71 @@
+/* ==========================================================
+   header.css — navbar pill mengambang (tanpa bar header penuh)
+   ========================================================== */
+.site-header {
+  position: fixed; top: 16px; left: 0; right: 0; z-index: 50;
+  display: flex; justify-content: center; padding: 0 12px;
+  pointer-events: none; /* hanya pill yang menerima klik */
+}
+
+.dock {
+  pointer-events: auto; display: flex; align-items: center; gap: 4px; max-width: 100%;
+  padding: 7px 8px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(4, 8, 24, .62);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 14px 40px -16px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.dock__list { display: flex; gap: 2px; }
+.dock__link {
+  display: block; padding: 11px 24px; border-radius: 999px;
+  font-weight: 700; font-size: 1rem; color: #e4e9fb; white-space: nowrap;
+  transition: color .2s, background .25s, box-shadow .25s;
+}
+.dock__link:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.dock__link[aria-current="true"] {
+  color: #fff; background: rgba(28, 42, 92, .95);
+  box-shadow: inset 0 0 0 1px rgba(96, 165, 250, .35);
+}
+
+.dock__sep { width: 1px; height: 28px; margin: 0 6px; background: rgba(255, 255, 255, .18); flex: none; }
+.dock__tools { display: flex; gap: 4px; }
+
+.dock__btn {
+  position: relative; width: 42px; height: 42px; flex: none; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05);
+  color: #e4e9fb; transition: color .2s, background .2s, border-color .2s, transform .2s var(--ease);
+}
+.dock__btn:hover { color: #fff; background: rgba(255, 255, 255, .12); border-color: rgba(96, 165, 250, .6); }
+.dock__btn:active { transform: scale(.92); }
+.dock__btn[aria-pressed="true"] { color: var(--cyan); border-color: rgba(56, 189, 248, .55); background: rgba(56, 189, 248, .12); }
+.dock__btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* label singkat saat hover / fokus keyboard */
+.dock__btn::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 12px); right: 0; z-index: 2;
+  padding: 6px 10px; border-radius: 8px; white-space: nowrap; font-size: .78rem; font-weight: 600;
+  color: #fff; background: rgba(4, 8, 24, .95); border: 1px solid var(--line-2);
+  opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .2s, transform .2s var(--ease);
+}
+.dock__btn:hover::after, .dock__btn:focus-visible::after { opacity: 1; transform: none; }
+
+@media (max-width: 560px) {
+  .site-header { top: 10px; padding: 0 8px; }
+  .dock { padding: 5px 6px; }
+  .dock__link { padding: 9px 11px; font-size: .84rem; }
+  .dock__sep { margin: 0 3px; height: 22px; }
+  .dock__btn { width: 36px; height: 36px; }
+  .dock__btn .icon { width: 1.05em; height: 1.05em; }
+}
+@media (max-width: 400px) {
+  .dock__link { padding: 8px 8px; font-size: .78rem; }
+  .dock__btn { width: 34px; height: 34px; }
+}
+
+@media (max-width: 360px) {
+  .site-header { padding: 0 6px; }
+  .dock { padding: 4px 5px; gap: 2px; }
+  .dock__link { padding: 8px 6px; font-size: .74rem; }
+  .dock__sep { margin: 0 2px; }
+  .dock__btn { width: 30px; height: 30px; }
+}

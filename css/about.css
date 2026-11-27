@@ -1,0 +1,109 @@
+/* ==========================================================
+   about.css
+   ========================================================== */
+.about__grid {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .about__grid {
+    grid-template-columns: .9fr 1.1fr;
+    gap: 64px;
+  }
+}
+
+.about__intro {
+  position: relative;
+  padding-left: 22px;
+}
+
+.about__intro::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--violet-2), var(--cyan));
+}
+
+.about__name {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.about__brand {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: .9rem;
+  letter-spacing: .12em;
+  color: var(--cyan);
+}
+
+.about__lead {
+  margin-top: 22px;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+.about__pillars {
+  display: grid;
+  gap: 16px;
+}
+
+.pillar {
+  position: relative;
+  padding: 24px 26px 24px 84px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .02));
+  border: 1px solid var(--line);
+  transition: transform .35s var(--ease), border-color .3s, box-shadow .3s;
+}
+
+.pillar:hover {
+  transform: translateY(-4px);
+  border-color: rgba(96, 165, 250, .5);
+  box-shadow: 0 20px 40px -24px rgba(47, 109, 246, .8);
+}
+
+.pillar__num {
+  position: absolute;
+  left: 26px;
+  top: 22px;
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pillar__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: 6px;
+}
+
+.pillar p {
+  color: var(--muted);
+}
+
+
+@media (max-width: 480px) {
+  .pillar {
+    padding: 72px 22px 22px;
+  }
+
+  .pillar__num {
+    top: 20px;
+  }
+}
