@@ -563,6 +563,8 @@ window.SITE = {
               title: 'Pengolahan dan Analisis Data',
               text: 'Melakukan pengolahan data menggunakan IBM SPSS melalui pengujian validitas, reliabilitas, asumsi klasik, regresi linier berganda, uji F, uji t, dan koefisien determinasi. Analisis jalur (path analysis) digunakan untuk mengidentifikasi pengaruh langsung dan tidak langsung antarvariabel dalam model penelitian.'
             },
+
+          
             {
               title: 'Pengujian Hipotesis',
               text: 'Menguji delapan hipotesis untuk mengetahui hubungan antarvariabel penelitian. Hasil pengujian menunjukkan lima hipotesis diterima, yaitu H3, H4, H5, H6, dan H7, sedangkan tiga hipotesis ditolak, yaitu H1, H2, dan H8.'
