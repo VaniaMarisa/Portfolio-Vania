@@ -741,7 +741,7 @@ window.SITE = {
             'Sertifikat hasil pengukuran kemampuan bahasa Inggris yang diterbitkan oleh UPT Bahasa Universitas Muhammadiyah Riau.',
 
           images: [
-            'assets/certificates/toefl.png'
+            'assets/certificates/toefl.jpg'
           ],
 
           imageAlt:
