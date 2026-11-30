@@ -311,33 +311,42 @@ body { font-size: 16px; line-height: 1.65; }
 .ph__text { font-size: .82rem; }
 
 /* ubin keahlian (judul + deskripsi yang sudah ada di data.js) */
-.tiles { gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+/* ubin keahlian: kartu vertikal, ikon di atas, nama di bawah */
+.tiles {
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+}
 .tile {
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: flex-start;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 12px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  text-align: left;
-  line-height: 1.35;
+  min-height: 120px;
+  padding: 16px 10px;
+  border-radius: 16px;
+  text-align: center;
+  line-height: 1.3;
   color: var(--rose-ink);
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(169, 111, 131, .14);
+  box-shadow: 0 4px 14px -8px rgba(143, 83, 107, .35);
 }
-.tile::before {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  margin-top: .45em;
-  border-radius: 50%;
-  background: var(--grad);
+.tile::before { content: none; }              /* hapus titik dekoratif */
+.tile__text { align-items: center; }
+.tile__title { font-size: .85rem; font-weight: 600; }
+.tile__img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
-.tile__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.tile__title { font-size: .92rem; font-weight: 700; }
-.tile__desc { font-size: .8rem; font-weight: 500; color: var(--muted); line-height: 1.45; }
-.tile img { width: 28px; height: 28px; }
-.tile:hover { transform: translateY(-3px); }
-@media (max-width: 480px) { .tiles { grid-template-columns: 1fr; gap: 10px; } }
+.tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(169, 111, 131, .45);
+  box-shadow: 0 12px 24px -12px rgba(143, 83, 107, .5);
+}
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
 
 .portfolio__more { margin-top: 32px; }
 

@@ -52,10 +52,13 @@ window.SITE = {
 
     roles: [
       'Web Developer',
+      'System Analysis',
+      'Business Analysis',
+      'UI/UX Design',
       'Monitoring',
       'Administration',
-      'Junior Web Developer',
-      'UI/UX Design'
+
+
     ],
 
     primaryButton: 'Jelajahi Proyek Saya',
@@ -134,7 +137,7 @@ window.SITE = {
   // ========================================================
   about: {
     lead:
-      'Fresh Graduate S1 Sistem Informasi Universitas Muhammadiyah Riau dengan IPK 3,84/4,00 (Cumlaude) yang menggabungkan kemampuan membangun sistem informasi dengan pengalaman nyata di administrasi operasional dan keuangan. Merancang dan mengembangkan sistem pencatatan layanan dan membership berbasis Laravel dan MySQL (magang 8 bulan), mulai dari analisis kebutuhan, desain UI/UX, hingga pengujian. Berpengalaman memverifikasi transaksi COD Rp 18–50 juta per hari dari 10 kurir dan mengelola anggaran 10+ program kegiatan sebagai Bendahara Umum HIMA SI. Bersertifikat BNSP (Junior Web Developer dan UI/UX) dengan 3 publikasi ilmiah, serta terbiasa menyusun dokumentasi, rekapitulasi, dan laporan yang akurat untuk mendukung keputusan operasional.',
+      'Fresh Graduate S1 Sistem Informasi Universitas Muhammadiyah Riau dengan IPK 3,84/4,00 (Cumlaude) yang menggabungkan kemampuan membangun sistem informasi dengan pengalaman nyata di administrasi operasional dan keuangan. Merancang dan mengembangkan sistem pencatatan layanan dan membership berbasis Laravel dan MySQL, mulai dari analisis kebutuhan, desain UI/UX, hingga pengujian. Berpengalaman memverifikasi transaksi COD Rp 18–50 juta per hari dari 10 kurir dan mengelola anggaran 10+ program kegiatan sebagai Bendahara Umum HIMA SI. Bersertifikat BNSP (Junior Web Developer dan UI/UX) dengan 3 publikasi ilmiah, serta terbiasa menyusun dokumentasi, rekapitulasi, dan laporan yang akurat untuk mendukung keputusan operasional.',
     pillars: [
       {
         title: 'Analisis Bisnis & Proses',
@@ -216,7 +219,7 @@ window.SITE = {
       title: 'Himpunan Mahasiswa Sistem Informasi (HIMA SI)',
 
       subtitle:
-        'Pengurus Inti Kesekretariatan & Kebendaharaan | Bendahara Umum I | Pengelolaan Anggaran, Monitoring Realisasi Dana, Koordinasi Keuangan dan Penyusunan Laporan Pertanggungjawaban',
+        'Pengurus Inti Kesekretariatan & Kebendaharaan | Bendahara Umum I | Pengelolaan Anggaran, Monitoring Realisasi Dana, Koordinasi Keuangan dan Penyusunan Laporan Pertanggungjawaban,',
 
       period: '2024 – 2025',
       logo: 'assets/logos/himasi.png'
@@ -286,7 +289,7 @@ window.SITE = {
         // ---- KP: Sam’Son Barbershop ----
         {
           title:
-            'Sam’Son Barbershop — Sistem Informasi Operasional dan Membership',
+            'Sam’Son Barbershop - Sistem Informasi Operasional dan Membership',
 
           // Dipakai di kartu (dipotong 4 baris). Jangan dihapus.
           description:
@@ -299,10 +302,10 @@ window.SITE = {
             'Sistem informasi berbasis web untuk mendukung pencatatan operasional dan pengelolaan membership Sam’Son Barbershop.',
 
           stats: [
-            { value: '30+', label: 'Wireframe & UI' },
+            { value: '4', label: 'UML Diagram' },
             { value: '6', label: 'Tabel basis data' },
             { value: '3', label: 'Peran pengguna' },
-            { value: '15+', label: 'Skenario pengujian' }
+            { value: '15+', label: 'UAT Skenario pengujian' }
           ],
 
           highlights: [
@@ -330,11 +333,12 @@ window.SITE = {
 
           // Banyak foto → slider di kartu + galeri dengan thumbnail di modal.
           images: [
-            'assets/projects/barber1.png',
-            'assets/projects/barber2.png',
-            'assets/projects/barber3.png',
-            'assets/projects/barber4.png',
-            'assets/projects/barber5.png',
+            'assets/projects/barber1-front.png',
+            'assets/projects/barber2-front.png',
+            'assets/projects/barber3-front.png',
+            'assets/projects/barber4-front.png',
+            'assets/projects/barber5-front.png',
+            'assets/projects/kp.png',
           ],
 
           imageAlt:
@@ -359,12 +363,98 @@ window.SITE = {
           demo: '',
           repo: ''
         },
+        // ------------------------------------------------------
+        // SIMBEKA
+        // ------------------------------------------------------
+        // ---- SIMBEKA ----
+        {
+          title: 'SIMBEKA - Sistem Informasi Bimbingan Konseling Berbasis Web',
 
+          // Dipakai di kartu (dipotong 4 baris)
+          description:
+            'Sistem informasi berbasis web untuk mendigitalisasi pengelolaan layanan bimbingan konseling, data konseling siswa, rekam jejak, dan penjadwalan konseling di SMK Muhammadiyah 3 Pekanbaru.',
+
+          // ---- Modal "Details" ----
+          category: 'Proyek Sistem Informasi',
+
+          summary:
+            'Terlibat dalam keseluruhan proses pengembangan Sistem Informasi Bimbingan Konseling (SIMBEKA) untuk membantu digitalisasi administrasi dan layanan Bimbingan Konseling di SMK Muhammadiyah 3 Pekanbaru. Kontribusi mencakup identifikasi permasalahan, komunikasi dengan stakeholder, analisis kebutuhan pengguna, pemodelan sistem menggunakan UML, perancangan antarmuka, pengembangan sistem berbasis web, serta pengujian fungsional. Pengembangan menggunakan model Prototype dengan PHP, Laravel, dan MySQL.',
+
+          stats: [
+            { value: '4', label: 'Peran pengguna' },
+            { value: '5', label: 'Tahapan Prototype' },
+            { value: '4', label: 'Diagram UML' }
+          ],
+
+          highlights: [
+            {
+              title: 'Identifikasi Permasalahan',
+              text: 'Mengidentifikasi permasalahan administrasi dan pengarsipan data bimbingan konseling yang sebelumnya dilakukan secara konvensional, serta menggali informasi bersama stakeholder untuk memahami proses bisnis, kendala administrasi, dan kebutuhan pengguna pada Unit Bimbingan Konseling.'
+            },
+            {
+              title: 'Analisis Kebutuhan',
+              text: 'Menganalisis kebutuhan fungsional sistem dan mengidentifikasi kebutuhan berdasarkan peran serta hak akses pengguna.'
+            },
+            {
+              title: 'Metode Prototype',
+              text: 'Menerapkan model Prototype sebagai metode pengembangan sistem melalui tahapan komunikasi, perencanaan, pemodelan, konstruksi, dan evaluasi prototype.'
+            },
+            {
+              title: 'Pemodelan Sistem dengan UML',
+              text: 'Menyusun pemodelan sistem menggunakan Unified Modeling Language (UML), meliputi Use Case Diagram, Activity Diagram, Sequence Diagram, dan Class Diagram.'
+            },
+            {
+              title: 'Perancangan UI/UX',
+              text: 'Merancang antarmuka UI/UX sebagai acuan visual dan interaksi pengguna dalam sistem informasi bimbingan konseling.'
+            },
+            {
+              title: 'Pengembangan Sistem',
+              text: 'Mengembangkan sistem informasi berbasis web menggunakan PHP, Laravel, dan MySQL berdasarkan hasil analisis kebutuhan serta rancangan sistem.'
+            },
+            {
+              title: 'Fitur Sistem',
+              text: 'Mengimplementasikan pengelolaan data konseling siswa untuk mendukung administrasi dan dokumentasi layanan, fitur rekam jejak siswa untuk melihat riwayat bimbingan dan konseling, serta penjadwalan konseling secara digital agar pelaksanaan layanan lebih terorganisasi.'
+            },
+            {
+              title: 'Pengujian Fungsional',
+              text: 'Melakukan pengujian menggunakan metode Black Box Testing untuk memeriksa kesesuaian fungsi sistem dengan kebutuhan yang telah ditentukan.'
+            }
+          ],
+
+          images: [
+            'assets/projects/bk1-front.png',
+            'assets/projects/bk2-front.png',
+            'assets/projects/bk3-front.png',
+            'assets/projects/databasebk.png'
+          ],
+
+          imageAlt:
+            'Sistem Informasi Bimbingan Konseling SIMBEKA',
+
+          tags: [
+            'PHP',
+            'Laravel',
+            'MySQL',
+            'Software Engineering',
+            'System Development',
+            'Model Prototype',
+            'Analisis Kebutuhan',
+            'UML',
+            'UI/UX Design',
+            'Sistem Informasi',
+            'Bimbingan Konseling',
+            'Black Box Testing'
+          ],
+
+          // Tautan artikel jurnal (tampil sebagai tombol "Demo" di modal)
+          demo: 'https://ejournal.sisfokomtek.org/index.php/jikom/article/view/2925/2092',
+          repo: ''
+        },
 
         // ---- RUANG ILMU ----
         {
           title:
-            'Lentera Ilmu — UI/UX Design Aplikasi Mobile Kursus Online',
+            'Lentera Ilmu - UI/UX Design Aplikasi Mobile Kursus Online',
 
           // Dipakai di kartu (dipotong 4 baris). Jangan dihapus.
           description:
@@ -449,7 +539,7 @@ window.SITE = {
 
         // ---- WEBSITE E-COMMERCE ----
         {
-          title: 'Website E-Commerce — Sistem Jual Beli Online',
+          title: 'Website E-Commerce - Sistem Jual Beli Online',
 
           // Deskripsi yang tampil pada kartu proyek
           description:
@@ -463,9 +553,7 @@ window.SITE = {
 
           stats: [
             { value: '2', label: 'Sisi Pengembangan Server' },
-            { value: '3', label: 'Proses Belanja' },
-            { value: '3', label: 'Modul Admin' },
-            { value: '8', label: 'Dokumentasi Visual' }
+
           ],
 
           highlights: [
@@ -494,14 +582,14 @@ window.SITE = {
           // Dokumentasi tampilan proyek
           // Pastikan seluruh gambar berada di folder assets/projects/
           images: [
-            'assets/projects/ecom1.png',
-            'assets/projects/ecom2.png',
-            'assets/projects/ecom3.png',
-            'assets/projects/ecom4.png',
-            'assets/projects/ecom5.png',
-            'assets/projects/ecom6.png',
-            'assets/projects/ecom7.png',
-            'assets/projects/ecom8.png'
+            'assets/projects/ecom1-front.png',
+            'assets/projects/ecom2-front.png',
+            'assets/projects/ecom3-front.png',
+            'assets/projects/ecom4-front.png',
+            'assets/projects/ecom5-front.png',
+            'assets/projects/ecom6-front.png',
+            'assets/projects/ecom7-front.png',
+            'assets/projects/ecom8-front.png'
           ],
 
           imageAlt:
@@ -633,7 +721,7 @@ window.SITE = {
 
       items: [
         {
-          title: 'BNSP — Junior Web Developer',
+          title: 'BNSP - Junior Web Developer',
 
           description:
             'Sertifikasi kompetensi profesi di bidang pengembangan web yang mencakup pemahaman dasar pemrograman web dan pengembangan aplikasi.',
@@ -659,12 +747,12 @@ window.SITE = {
         },
 
         {
-          title: 'BNSP — Desain Grafis dan Desain Komunikasi',
+          title: 'BNSP - Desain Grafis dan Desain Komunikasi',
 
           description:
             'Sertifikasi kompetensi BNSP pada bidang Desain Grafis dan Desain Komunikasi dengan skema UI/UX Design. Kompetensi ditunjukkan melalui perancangan aplikasi mobile kursus online “Lentera Ilmu”, mulai dari riset pengguna, penyusunan user persona, user flow, sitemap, wireframe, design system, desain antarmuka high-fidelity, prototype interaktif, hingga User Acceptance Testing (UAT) untuk dua peran pengguna, yaitu Peserta dan Pemateri.',
 
-          category: 'Sertifikasi Kompetensi — UI/UX Design',
+          category: 'Sertifikasi Kompetensi - UI/UX Design',
 
           summary:
             'Mengikuti uji kompetensi BNSP pada bidang Desain Grafis dan Desain Komunikasi dengan skema UI/UX Design melalui proyek perancangan aplikasi mobile kursus online bernama “Lentera Ilmu”. Perancangan berfokus pada pengalaman belajar yang terstruktur melalui pemantauan progres pembelajaran dan kemudahan pengguna dalam melanjutkan materi terakhir.',
@@ -735,7 +823,7 @@ window.SITE = {
         },
 
         {
-          title: 'TOEFL — UPT Bahasa Universitas Muhammadiyah Riau',
+          title: 'TOEFL - UPT Bahasa Universitas Muhammadiyah Riau',
 
           description:
             'Sertifikat hasil pengukuran kemampuan bahasa Inggris yang diterbitkan oleh UPT Bahasa Universitas Muhammadiyah Riau.',
@@ -758,7 +846,7 @@ window.SITE = {
         },
 
         {
-          title: 'Microsoft Excel — Master Lookup Training',
+          title: 'Microsoft Excel - Master Lookup Training',
 
           description:
             'Mengikuti pelatihan Microsoft Excel yang berfokus pada penguasaan fungsi Lookup untuk pencarian, pencocokan, dan pengambilan data dari tabel referensi. Materi mencakup VLOOKUP, HLOOKUP, INDEX, MATCH, INDEX + MATCH, dan XLOOKUP, disertai penyelesaian beberapa study case sebagai praktik penerapan rumus dalam pengolahan data spreadsheet.',
@@ -766,7 +854,7 @@ window.SITE = {
           category: 'Pelatihan dan Pengembangan Kompetensi',
 
           summary:
-            'Mengikuti pelatihan Microsoft Excel — Master Lookup Training untuk meningkatkan kemampuan dalam mengolah dan menelusuri data menggunakan fungsi Lookup. Pelatihan membahas konsep pencarian data berdasarkan tabel referensi, penggunaan fungsi pencarian vertikal dan horizontal, serta kombinasi fungsi INDEX dan MATCH. Materi juga mencakup XLOOKUP sebagai alternatif fungsi pencarian data yang lebih fleksibel. Selain mempelajari sintaks dan penerapan setiap fungsi, pelatihan dilengkapi dengan penyelesaian beberapa study case untuk mempraktikkan penggunaan rumus dalam berbagai skenario pengolahan data.',
+            'Mengikuti pelatihan Microsoft Excel - Master Lookup Training untuk meningkatkan kemampuan dalam mengolah dan menelusuri data menggunakan fungsi Lookup. Pelatihan membahas konsep pencarian data berdasarkan tabel referensi, penggunaan fungsi pencarian vertikal dan horizontal, serta kombinasi fungsi INDEX dan MATCH. Materi juga mencakup XLOOKUP sebagai alternatif fungsi pencarian data yang lebih fleksibel. Selain mempelajari sintaks dan penerapan setiap fungsi, pelatihan dilengkapi dengan penyelesaian beberapa study case untuk mempraktikkan penggunaan rumus dalam berbagai skenario pengolahan data.',
 
           stats: [
             { value: '6', label: 'Fungsi Lookup Dipelajari' },
@@ -914,7 +1002,7 @@ window.SITE = {
       items: [
         // ---- KSB 2024/2025 ----
         {
-          title: 'Pengurus Inti KSB — Bendahara Umum I 2024/2025',
+          title: 'Pengurus Inti KSB - Bendahara Umum I 2024/2025',
 
           description:
             'Mengemban amanah sebagai Bendahara Umum I dalam Pengurus Inti Kesekretariatan dan Kebendaharaan (KSB) Himpunan Mahasiswa Sistem Informasi periode 2024/2025. Berkontribusi dalam perencanaan dan pengelolaan anggaran lebih dari 10 kegiatan, penyusunan Rencana Anggaran Biaya (RAB), koordinasi penyesuaian kebutuhan dana antardivisi, pemantauan penggunaan anggaran, serta penyusunan lebih dari 15 Laporan Pertanggungjawaban (LPJ). Turut mendukung kelengkapan administrasi proposal kegiatan dan penyusunan laporan akhir periode kepengurusan.',
@@ -940,7 +1028,7 @@ window.SITE = {
 
         // ---- RADIUS 2025/2026 ----
         {
-          title: 'Panitia RADIUS — Ramadhan Asik di UMRI Bersama Sistem Informasi 2025/2026',
+          title: 'Panitia RADIUS - Ramadhan Asik di UMRI Bersama Sistem Informasi 2025/2026',
 
           description:
             'Berpartisipasi sebagai panitia dalam kegiatan Ramadhan Asik di UMRI Bersama Sistem Informasi (RADIUS) periode 2025/2026. Kegiatan ini merupakan bagian dari aktivitas kemahasiswaan Himpunan Mahasiswa Sistem Informasi dalam menyemarakkan bulan Ramadan melalui kegiatan yang melibatkan mahasiswa dan lingkungan kampus.',
@@ -984,7 +1072,7 @@ window.SITE = {
 
         // ---- RADIUS 2024/2025 ----
         {
-          title: 'Panitia RADIUS — Ramadhan Asik di UMRI Bersama Sistem Informasi 2024/2025',
+          title: 'Panitia RADIUS - Ramadhan Asik di UMRI Bersama Sistem Informasi 2024/2025',
 
           description:
             'Berpartisipasi sebagai panitia dalam kegiatan Ramadhan Asik di UMRI Bersama Sistem Informasi (RADIUS) periode 2024/2025. Keterlibatan ini menjadi bagian dari pengalaman organisasi dalam mendukung pelaksanaan kegiatan kemahasiswaan yang diselenggarakan oleh Himpunan Mahasiswa Sistem Informasi selama bulan Ramadan.',
@@ -1025,28 +1113,6 @@ window.SITE = {
           demo: '',
           repo: ''
         },
-
-        // // ---- PO 2024/2025 ----
-        // {
-        //   title: 'Panitia Pendidikan Organisasi (PO) 2024/2025',
-
-        //   description:
-        //     'Berpartisipasi sebagai panitia dalam kegiatan Pendidikan Organisasi (PO) periode 2024/2025. Kegiatan ini berkaitan dengan pembinaan dan pengembangan wawasan keorganisasian mahasiswa, termasuk pengenalan nilai, budaya, serta pemahaman mengenai peran dan tanggung jawab dalam organisasi kemahasiswaan.',
-
-        //   image: 'assets/certificates/po.jpeg',
-        //   imageAlt: 'Sertifikat kepanitiaan Pendidikan Organisasi 2024/2025',
-
-        //   tags: [
-        //     'Kepanitiaan',
-        //     'Pendidikan Organisasi',
-        //     'Organizational Development',
-        //     'HIMA Sistem Informasi',
-        //     '2024/2025'
-        //   ],
-
-        //   demo: '',
-        //   repo: ''
-        // },
 
         // ---- PKKMB 2024/2025 ----
         {
@@ -1172,7 +1238,7 @@ window.SITE = {
 
       items: [
         {
-          title: 'Lulusan Cumlaude — IPK 3,84/4,00',
+          title: 'Lulusan Cumlaude - IPK 3,84/4,00',
 
           description:
             'Menyelesaikan pendidikan Sarjana pada Program Studi Sistem Informasi, Universitas Muhammadiyah Riau, dengan memperoleh IPK akhir 3,84 dari 4,00 dan predikat Cumlaude.',
@@ -1215,7 +1281,7 @@ window.SITE = {
         },
 
         {
-          title: 'Bendahara Umum I — HIMA Sistem Informasi',
+          title: 'Bendahara Umum I - HIMA Sistem Informasi',
 
           description:
             'Mengembangkan tanggung jawab organisasi dari Bendahara Umum II menjadi Bendahara Umum I dengan mengemban koordinasi pengelolaan keuangan organisasi. Berkontribusi dalam penyusunan anggaran untuk lebih dari 10 program kerja, pemantauan realisasi dana, koordinasi penyesuaian anggaran antar-divisi, serta penyusunan lebih dari 15 laporan pertanggungjawaban keuangan. Turut menyusun laporan keuangan akhir periode dan perencanaan anggaran untuk kepengurusan berikutnya.',
@@ -1238,7 +1304,7 @@ window.SITE = {
         },
 
         {
-          title: 'Publikasi Ilmiah — Penulis Pertama',
+          title: 'Publikasi Ilmiah - Penulis Pertama',
 
           category: 'Publikasi Ilmiah',
 
@@ -1316,7 +1382,7 @@ window.SITE = {
 
 
         {
-          title: 'Publikasi Ilmiah — Penulis Kedua',
+          title: 'Publikasi Ilmiah - Penulis Kedua',
 
           category: 'Publikasi Ilmiah',
 
@@ -1393,7 +1459,7 @@ window.SITE = {
 
 
         {
-          title: 'Publikasi Ilmiah — Penulis Kedua',
+          title: 'Publikasi Ilmiah - Penulis Kedua',
 
           category: 'Publikasi Ilmiah',
 
@@ -1457,7 +1523,7 @@ window.SITE = {
         },
 
         {
-          title: 'Publikasi Ilmiah — Penulis Ketiga',
+          title: 'Publikasi Ilmiah - Penulis Ketiga',
 
           category: 'Publikasi Ilmiah',
 
@@ -1536,6 +1602,12 @@ window.SITE = {
     // ------------------------------------------------------
     // 4. KEAHLIAN & PERANGKAT
     // ------------------------------------------------------
+    // ------------------------------------------------------
+    // 4. KEAHLIAN & PERANGKAT
+    // ------------------------------------------------------
+    // ------------------------------------------------------
+    // 4. KEAHLIAN & PERANGKAT
+    // ------------------------------------------------------
     {
       id: 'techstack',
       label: 'Keahlian',
@@ -1543,25 +1615,22 @@ window.SITE = {
       display: 'tiles',
 
       items: [
-        { title: 'PHP', description: 'Pemrograman Sisi Server' },
-        { title: 'Laravel 10', description: 'Framework Pengembangan Aplikasi Web' },
-        { title: 'HTML', description: 'Struktur Halaman Web' },
-        { title: 'CSS', description: 'Perancangan Tampilan Web' },
-        { title: 'JavaScript', description: 'Pengembangan Interaktivitas Web' },
-        { title: 'Bootstrap', description: 'Framework Antarmuka Responsif' },
-        { title: 'MySQL', description: 'Pengelolaan Basis Data Relasional' },
-        { title: 'SQL Query', description: 'Pengolahan dan Manipulasi Data' },
-        { title: 'Microsoft Excel', description: 'Pengolahan Data dan Analisis Spreadsheet' },
-        { title: 'Microsoft Word', description: 'Penyusunan dan Pengelolaan Dokumen' },
-        { title: 'Microsoft PowerPoint', description: 'Penyusunan dan Desain Presentasi' },
+        { title: 'HTML5', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', description: 'Struktur Halaman Web' },
+        { title: 'CSS3', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', description: 'Perancangan Tampilan Web' },
+        { title: 'JavaScript', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', description: 'Pengembangan Interaktivitas Web' },
+        { title: 'Bootstrap', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg', description: 'Framework Antarmuka Responsif' },
+        { title: 'PHP', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg', description: 'Pemrograman Sisi Server' },
+        { title: 'Laravel 10', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg', description: 'Framework Pengembangan Aplikasi Web' },
+        { title: 'MySQL', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg', description: 'Pengelolaan Basis Data Relasional' },
+        { title: 'SQL Query', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg', description: 'Pengolahan dan Manipulasi Data' },
+        { title: 'Microsoft Excel', image: 'https://img.icons8.com/color/96/microsoft-excel-2019--v1.png', description: 'Pengolahan Data dan Analisis Spreadsheet' },
+        { title: 'Microsoft Word', image: 'https://img.icons8.com/color/96/microsoft-word-2019--v2.png', description: 'Penyusunan dan Pengelolaan Dokumen' },
+        { title: 'Microsoft PowerPoint', image: 'https://img.icons8.com/color/96/microsoft-powerpoint-2019--v1.png', description: 'Penyusunan dan Desain Presentasi' },
+        { title: 'Figma', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg', description: 'Wireframe, Prototipe dan Desain Antarmuka' },
+        { title: 'Git', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', description: 'Pengelolaan Versi Kode Sumber' },
+        { title: 'GitHub', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', description: 'Repositori dan Kolaborasi Kode' },
+        { title: 'Visual Studio Code', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg', description: 'Editor Kode untuk Pengembangan Web' },
         { title: 'Google Workspace', description: 'Google Docs, Sheets, Drive dan Forms' },
-        { title: 'SPSS', description: 'Analisis Data Statistik' },
-        { title: 'UI/UX Design', description: 'Wireframe, Figma, Prototipe dan Desain Antarmuka' },
-        { title: 'Black Box Testing', description: 'Pengujian Fungsionalitas Aplikasi' },
-        { title: 'Analisis Bisnis', description: 'Analisis Proses Bisnis dan Kebutuhan Pengguna' },
-        { title: 'Pengelolaan Data', description: 'Entri, Pengolahan dan Pelaporan Data' },
-        { title: 'Administrasi Operasional', description: 'Pengelolaan Dokumen dan Kegiatan Operasional' },
-        { title: 'Administrasi Keuangan', description: 'Perencanaan, Monitoring dan Pelaporan Anggaran' }
       ]
     }
   ],

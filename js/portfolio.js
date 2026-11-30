@@ -471,36 +471,46 @@
     ]);
   }
 
-  function tile(item, index) {
+   function tile(item, index) {
     var kids = [];
     var images = getImages(item);
+    var hasImage = images.length > 0;
 
-    if (images.length) {
-      kids.push(U.el('img', {
+    if (hasImage) {
+      var img = U.el('img', {
+        'class': 'tile__img',
         src: images[0],
-        alt: item.imageAlt || '',
+        alt: '',
         loading: 'lazy',
         decoding: 'async'
-      }));
+      });
+
+      /* Jika gambar gagal dimuat, hapus agar tile tetap rapi (teks saja) */
+      img.addEventListener('error', function () {
+        var li = img.closest('.tile');
+        if (li) li.classList.remove('tile--has-img');
+        img.remove();
+      });
+
+      kids.push(img);
     }
 
     kids.push(U.el('span', { 'class': 'tile__text' }, [
       U.el('strong', {
         'class': 'tile__title',
         text: item.title
-      }),
-      item.description
-        ? U.el('span', {
-            'class': 'tile__desc',
-            text: item.description
-          })
-        : null
+      })
     ]));
 
-    return U.el('li', {
-      'class': 'tile',
+    var li = U.el('li', {
+      'class': 'tile' + (hasImage ? ' tile--has-img' : ''),
       style: '--i:' + index
     }, kids);
+
+    /* Deskripsi jadi tooltip, supaya tile tetap ringkas seperti contoh */
+    if (item.description) li.title = item.description;
+
+    return li;
   }
 
   function empty(cat) {
